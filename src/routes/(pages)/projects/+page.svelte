@@ -11,7 +11,8 @@
 		date: string;
 		award: string;
 		about: string;
-		link?: { text: string; href: string };
+		/** Buttons. Clicking the picture goes to the first one */
+		links?: { text: string; href: string }[];
 		/** The top of the card: a picture, or if there isn't one, some flowers */
 		picture?: Picture;
 		flowers?: FlowerName[];
@@ -34,19 +35,22 @@
 			date: 'Aug 2026',
 			award: 'NeurIPS GenAI4Health workshop paper',
 			about: "Turns clinical guidelines into code that can check a patient's care against them.",
-			link: {
-				text: 'read the paper',
-				href: 'https://drive.google.com/file/d/1IizoyQzYCGFCxtO7uYhFfd2wtTe-Gx1O/view?usp=sharing'
-			},
+			links: [
+				{
+					text: 'read the paper',
+					href: 'https://drive.google.com/file/d/1IizoyQzYCGFCxtO7uYhFfd2wtTe-Gx1O/view?usp=sharing'
+				},
+				{ text: 'try guidelineforge', href: 'https://guidelineforge.fly.dev/' }
+			],
 			picture: paper
 		},
 		{
 			name: 'The Green Room',
 			date: 'Jul 2026',
-			award: "Grand prize, IBM's AI Builders Challenge",
+			award: "Overall Grand prize, IBM's AI Builders Challenge",
 			about:
 				'Upload a manuscript and talk to its characters, or put them on stage together and watch.',
-			link: { text: 'visit the green room', href: 'https://thegreenroom.up.railway.app/' },
+			links: [{ text: 'visit the green room', href: 'https://thegreenroom.up.railway.app/' }],
 			picture: greenRoom,
 			video: 'IlBrbn56Vq0'
 		},
@@ -89,10 +93,10 @@
 						{@render preview(project.picture)}
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
 					</button>
-				{:else if project.picture && project.link}
+				{:else if project.picture && project.links}
 					<!-- The button below goes to the same place, so keyboards can skip this one. -->
 					<a
-						href={project.link.href}
+						href={project.links[0].href}
 						target="_blank"
 						rel="noopener"
 						tabindex="-1"
@@ -113,7 +117,7 @@
 								class="grass"
 								style:bottom="{bottom}%"
 								style:--shift="{row * 2.3}rem"
-								style:filter="brightness({1.6 - row * 0.12})"
+								style:--light={1.6 - row * 0.12}
 								style:background-image="url({windyGrass}), url({grass}), url({grass})"
 							></div>
 						{/each}
@@ -125,10 +129,12 @@
 				<h2>{project.name}</h2>
 				<p class="award">{project.award} <span>· {project.date}</span></p>
 				<p>{project.about}</p>
-				{#if project.link}
-					<a class="button" href={project.link.href} target="_blank" rel="noopener">
-						{project.link.text}
-					</a>
+				{#if project.links}
+					<div class="buttons">
+						{#each project.links as link (link.href)}
+							<a class="button" href={link.href} target="_blank" rel="noopener">{link.text}</a>
+						{/each}
+					</div>
 				{/if}
 			</div>
 		</li>
@@ -160,7 +166,7 @@
 	}
 
 	/* Until there's room for the heading beside the menu, it goes below */
-	@media (min-width: 700px) and (max-width: 1199px) {
+	@media (min-width: 700px) and (max-width: 1339px) {
 		:global(article) > h1 {
 			margin-top: 2.5rem;
 		}
@@ -188,6 +194,11 @@
 		aspect-ratio: 16 / 9;
 		border-bottom: 2px solid var(--ink);
 		background: #f4efe4; /* the cream in the green room video */
+	}
+
+	/* A little dimmer at night, but not the video once it's playing */
+	.top:has(> a, > button) {
+		filter: var(--picture-light);
 	}
 
 	.top > * {
@@ -241,7 +252,7 @@
 		display: flex;
 		justify-content: space-evenly;
 		padding: 1rem 1rem 0;
-		background: linear-gradient(#dcebf3, #f6f3e6 80%, #78c475 88%);
+		background: linear-gradient(var(--sky), var(--horizon) 80%, var(--hill) 88%);
 		overflow: hidden;
 	}
 
@@ -253,9 +264,11 @@
 
 	.flowers :global(img) {
 		object-position: bottom;
+		filter: var(--flower-light);
 	}
 
 	.grass {
+		filter: brightness(calc(var(--light) * var(--grass-light))) var(--grass-tint);
 		position: absolute;
 		inset: auto 0;
 		height: 32%;
@@ -298,14 +311,20 @@
 	}
 
 	.award span {
-		color: #444;
+		color: var(--soft-ink);
 		font-weight: 400;
 		white-space: nowrap;
 	}
 
+	.buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 0.8rem;
+	}
+
 	/* Matches the buttons on the resume page */
 	.button {
-		margin-top: 0.8rem;
 		padding: 0.3rem 1.1rem;
 		border: 2px solid var(--ink);
 		border-radius: 2rem;

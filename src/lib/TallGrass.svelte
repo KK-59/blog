@@ -13,7 +13,7 @@
 			style:left="{tuft.x}%"
 			style:height="calc(var(--u) * {tuft.height})"
 			style:transform="translateX(-50%) scaleX({i % 2 ? -1 : 1})"
-			style:filter="brightness({i % 3 ? 1.78 : 1.95})"
+			style:--light={i % 3 ? 1.78 : 1.95}
 		/>
 	{/each}
 </div>
@@ -33,6 +33,7 @@
 		position: absolute;
 		bottom: 0;
 		max-width: none;
+		filter: brightness(calc(var(--light) * var(--grass-light))) var(--grass-tint);
 		/* Rounds off the corners of each clump so it melts into its neighbours. */
 		mask-image: radial-gradient(ellipse 52% 105% at 50% 100%, black 72%, transparent);
 	}

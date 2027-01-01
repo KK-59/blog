@@ -147,6 +147,7 @@
 		max-width: none;
 		height: 100%;
 		user-select: none;
+		filter: var(--flower-light);
 	}
 
 	.sway :global(img.flip) {
@@ -165,7 +166,7 @@
 		border: 1.5px solid var(--ink);
 		border-radius: 1rem;
 		background: var(--paper);
-		color: #444;
+		color: var(--soft-ink);
 		font-size: 0.9rem;
 		line-height: 1.4;
 		pointer-events: auto;

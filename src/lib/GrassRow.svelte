@@ -39,7 +39,7 @@
 			calc(var(--shift) * 1.7 + var(--h) * 0.5) 100%;
 		transform-origin: 50% 100%;
 		pointer-events: none;
-		filter: brightness(var(--light));
+		filter: brightness(calc(var(--light) * var(--grass-light))) var(--grass-tint);
 		animation: breeze var(--tempo) ease-in-out calc(var(--tempo) * -0.4) infinite alternate;
 	}
 

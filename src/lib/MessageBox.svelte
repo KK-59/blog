@@ -158,7 +158,7 @@
 		align-items: center;
 		gap: 0.2rem;
 		padding: 0.75rem;
-		border-bottom: 1px solid rgb(29 43 32 / 0.15);
+		border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
 	}
 
 	.avatar {
@@ -168,7 +168,7 @@
 		height: 2.75rem;
 		border-radius: 50%;
 		background: var(--accent);
-		color: white;
+		color: var(--on-accent);
 		font-family: 'Sour Gummy', 'Fredoka', sans-serif;
 		font-size: 1.5rem;
 		line-height: 1;
@@ -209,7 +209,7 @@
 		padding: 0.5rem 0.9rem;
 		border-radius: 1.25rem;
 		border-bottom-left-radius: 0.3rem;
-		background: #e6ebe2;
+		background: var(--soft-paper);
 		line-height: 1.35;
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
@@ -219,17 +219,17 @@
 		border-radius: 1.25rem;
 		border-bottom-right-radius: 0.3rem;
 		background: var(--accent);
-		color: white;
+		color: var(--on-accent);
 	}
 
 	.status {
 		margin: 0.2rem 0.3rem 0;
 		font-size: 0.8rem;
-		color: rgb(29 43 32 / 0.75);
+		color: color-mix(in srgb, var(--ink) 75%, transparent);
 	}
 
 	.failed {
-		color: #b3261e;
+		color: var(--error);
 	}
 
 	.failed button {
@@ -243,7 +243,7 @@
 	}
 
 	.details {
-		border-top: 1px solid rgb(29 43 32 / 0.15);
+		border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
 	}
 
 	label {
@@ -251,12 +251,12 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0 1rem;
-		border-bottom: 1px solid rgb(29 43 32 / 0.15);
+		border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
 	}
 
 	label span {
 		width: 3rem;
-		color: rgb(29 43 32 / 0.75);
+		color: color-mix(in srgb, var(--ink) 75%, transparent);
 	}
 
 	/* Anything smaller than 1rem makes iPhones zoom in when you start typing. */
@@ -296,14 +296,14 @@
 		min-height: 2.75rem;
 		max-height: 8rem;
 		padding: 0.55rem 1rem;
-		border: 2px solid rgb(29 43 32 / 0.5);
+		border: 2px solid color-mix(in srgb, var(--ink) 50%, transparent);
 		border-radius: 1.375rem;
 		line-height: 1.4;
 		resize: none;
 	}
 
 	textarea::placeholder {
-		color: rgb(29 43 32 / 0.65);
+		color: color-mix(in srgb, var(--ink) 65%, transparent);
 	}
 
 	textarea:focus {
@@ -331,7 +331,7 @@
 	.send svg {
 		width: 1.5rem;
 		fill: none;
-		stroke: white;
+		stroke: var(--on-accent);
 		stroke-width: 2.5;
 		stroke-linecap: round;
 		stroke-linejoin: round;

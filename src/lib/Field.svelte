@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Fireflies from './Fireflies.svelte';
 	import Plant from './Plant.svelte';
 	import GrassRow from './GrassRow.svelte';
 	import TallGrass from './TallGrass.svelte';
@@ -31,7 +32,7 @@
 	<div class="field">
 		<!-- Stand-in scenery until the real background is drawn. -->
 		<svg class="hills" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-			<path d="M0 22 C25 21 45 23 68 22 S92 21 100 22 V100 H0Z" fill="#78c475" />
+			<path d="M0 22 C25 21 45 23 68 22 S92 21 100 22 V100 H0Z" />
 		</svg>
 
 		{#each leaves as leaf, i (i)}
@@ -57,6 +58,8 @@
 		{#each thoughts as thought (thought.slug)}
 			{@render flower(thought, showThoughts ? thought : undefined)}
 		{/each}
+
+		<Fireflies />
 	</div>
 </section>
 
@@ -79,6 +82,7 @@
 	}
 
 	.hills {
+		fill: var(--hill);
 		position: absolute;
 		inset: 0;
 		width: 100%;

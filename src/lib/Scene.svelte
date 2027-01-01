@@ -3,6 +3,7 @@
 	import Clouds from './Clouds.svelte';
 	import Field from './Field.svelte';
 	import Menu from './Menu.svelte';
+	import NightSky from './NightSky.svelte';
 
 	interface Props {
 		children: Snippet;
@@ -15,6 +16,7 @@
 
 <!-- Every page: clouds behind, the menu, the page's own content, flowers at the bottom. -->
 <div class="scene">
+	<NightSky />
 	<Clouds />
 	<header><Menu /></header>
 	<main>{@render children()}</main>
@@ -27,7 +29,7 @@
 		display: flex;
 		flex-direction: column;
 		min-height: 100svh;
-		background: linear-gradient(#dcebf3, #f6f3e6 70%);
+		background: linear-gradient(var(--sky), var(--horizon) 70%);
 	}
 
 	main {

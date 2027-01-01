@@ -359,6 +359,10 @@
 		pointer-events: none;
 	}
 
+	:global([data-night]) .cat {
+		filter: brightness(0.88);
+	}
+
 	.touch {
 		z-index: 900;
 		padding: 0;

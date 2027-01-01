@@ -4,6 +4,14 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Night mode, if that's what they chose last time. See src/lib/NightButton.svelte
+			try {
+				if (localStorage.getItem('night') === 'true') {
+					document.documentElement.setAttribute('data-night', '');
+				}
+			} catch {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

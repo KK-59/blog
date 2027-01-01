@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import NightButton from './NightButton.svelte';
 
 	const links = [
 		{ label: 'home', href: resolve('/(garden)') },
@@ -16,6 +17,7 @@
 			{link.label}
 		</a>
 	{/each}
+	<NightButton />
 </nav>
 
 <style>
@@ -57,6 +59,7 @@
 			position: absolute;
 			top: calc(var(--top) - 1rem);
 			right: clamp(2rem, 5vw, 6rem);
+			align-items: center;
 			gap: clamp(1.25rem, 2.2vw, 2rem);
 			max-width: none;
 			padding: 0;

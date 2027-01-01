@@ -7,15 +7,24 @@
 	<p>I'm interested in</p>
 	<ul>
 		<li>ML for protein & healthcare research</li>
-		<li>(Previously) Quantum computing <a href="https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.7.013104">research</a></li>
+		<li>
+			(Previously) Quantum computing <a
+				href="https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.7.013104"
+			>
+				research
+			</a>
+		</li>
 		<li>Making fun software projects!</li>
 	</ul>
 	<p>
 		Currently, my main goal is to explore other areas of computing, do more research, and generally
 		upskill. To that end, I did an ML internship at Ellison Institute of Technology last summer on
 		protein conformer generators, and a medical guideline formalisation project, accepted to a
-		NeurIPS workshop (GenAI4Health). I'm also an Emergent Ventures grant <a href="https://marginalrevolution.com/marginalrevolution/2024/05/emergent-ventures-34th-cohort.html">winner</a>, ESPR '24 alum,
-		Non-trivial summer '23 cohort fellow, UWC East Singapore alum.
+		NeurIPS workshop (GenAI4Health). I'm also an Emergent Ventures grant <a
+			href="https://marginalrevolution.com/marginalrevolution/2024/05/emergent-ventures-34th-cohort.html"
+		>
+			winner
+		</a>, ESPR '24 alum, Non-trivial summer '23 cohort fellow, UWC East Singapore alum.
 	</p>
 	<p>
 		My time is spent between my two subjects, three countries, and endless academic and non-academic
@@ -46,7 +55,7 @@
 	}
 
 	a {
-		color: #444;
+		color: var(--soft-ink);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}

@@ -17,12 +17,53 @@
 	--ink: #1d2b20;
 	--paper: #fffdf6;
 	--accent: #7b3fa0;
+	--on-accent: white; /* writing on top of the accent colour */
+	--soft-ink: #444; /* links and smaller writing */
+	--soft-paper: #e6ebe2; /* message bubbles */
+	--error: #b3261e;
+	--sky: #dcebf3;
+	--horizon: #f6f3e6;
+	--hill: #78c475;
+	/* How the drawings are lit */
+	--flower-light: none;
+	--grass-light: 1;
+	--grass-tint: hue-rotate(0deg);
+	--picture-light: none;
 	--top: clamp(4.75rem, 9svh, 6rem); /* where the name and menu start on wider screens */
 	font-family: 'Fredoka', ui-rounded, system-ui, sans-serif;
 	/* Fredoka's kerning swallows some spaces, such as the one in "Emergent Ventures" */
 	font-kerning: none;
 	color: var(--ink);
-	background: #e4eef0;
+	background: var(--sky);
+}
+
+/* Night mode: the same names as above, with night-time colours */
+:root[data-night] {
+	--ink: #f1ecd9;
+	--paper: #1c2350;
+	--accent: #cfa6f0;
+	--on-accent: #1a1838;
+	--soft-ink: #cbcde6;
+	--soft-paper: #323b73;
+	--error: #ffaba3;
+	--sky: #090d27;
+	--horizon: #3c4180;
+	--hill: #17324a;
+	--flower-light: brightness(0.6) saturate(0.85);
+	--grass-light: 0.4;
+	--grass-tint: hue-rotate(35deg) saturate(0.8);
+	--picture-light: brightness(0.85);
+	color-scheme: dark;
+}
+
+/* The fade between day and night. You can still click things while it happens. */
+::view-transition {
+	pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.7s;
 }
 
 *,

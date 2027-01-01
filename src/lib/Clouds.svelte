@@ -68,6 +68,11 @@
 		opacity: 0.075;
 	}
 
+	/* Pale clouds on a dark sky */
+	:global([data-night]) .sky {
+		opacity: 0.1;
+	}
+
 	.cloud {
 		position: absolute;
 		animation: drift var(--tempo) ease-in-out calc(var(--tempo) * -0.5) infinite alternate;
