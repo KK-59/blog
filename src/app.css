@@ -1,0 +1,36 @@
+@font-face {
+	font-family: 'Fredoka';
+	src: url('./lib/assets/fonts/Fredoka.woff2') format('woff2');
+	font-weight: 300 700;
+	font-display: swap;
+}
+
+/* Just for the name at the top */
+@font-face {
+	font-family: 'Sour Gummy';
+	src: url('./lib/assets/fonts/SourGummy.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+:root {
+	--ink: #1d2b20;
+	--paper: #fffdf6;
+	--accent: #7b3fa0;
+	--top: clamp(4.75rem, 9svh, 6rem); /* where the name and menu start on wider screens */
+	font-family: 'Fredoka', ui-rounded, system-ui, sans-serif;
+	/* Fredoka's kerning swallows some spaces, such as the one in "Emergent Ventures" */
+	font-kerning: none;
+	color: var(--ink);
+	background: #e4eef0;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+}
